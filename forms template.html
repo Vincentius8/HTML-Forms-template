@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HTML Forms — Full Reference &amp; Design Templates</title>
+<style>
+  * { box-sizing: border-box; }
+  body {
+    font-family: Arial, sans-serif;
+    margin: 0;
+    padding: 20px;
+    background-color: white;
+    color: #111;
+  }
+  h1 { font-size: 22px; }
+  h2 {
+    font-size: 17px;
+    background-color: black;
+    color: white;
+    padding: 8px 12px;
+    margin-top: 40px;
+  }
+  .desc { margin: 8px 0; font-size: 14px; }
+  .row {
+    display: flex;
+    gap: 20px;
+    align-items: flex-start;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .demo-box {
+    border: 2px solid black;
+    padding: 15px;
+    min-width: 220px;
+    min-height: 60px;
+    width: 340px;
+  }
+  .demo-label {
+    font-weight: bold;
+    font-size: 13px;
+    margin-bottom: 10px;
+  }
+  .usecase {
+    background-color: #e7f5ff;
+    border-left: 4px solid #1971c2;
+    padding: 10px 14px;
+    font-size: 13px;
+    margin: 8px 0 20px 0;
+    max-width: 760px;
+  }
+  .usecase b { color: #1971c2; }
+  .code {
+    background-color: #1e1e1e;
+    color: #d4d4d4;
+    font-family: monospace;
+    font-size: 12px;
+    padding: 10px;
+    white-space: pre;
+    overflow-x: auto;
+    min-width: 280px;
+  }
+
+  /* ============ Base styled form elements (used across demos) ============ */
+  .field-group { margin-bottom: 14px; }
+  .field-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: bold;
+    margin-bottom: 5px;
+  }
+  .field-group input[type="text"],
+  .field-group input[type="email"],
+  .field-group input[type="password"],
+  .field-group input[type="number"],
+  .field-group input[type="tel"],
+  .field-group input[type="url"],
+  .field-group input[type="date"],
+  .field-group input[type="time"],
+  .field-group input[type="search"],
+  .field-group select,
+  .field-group textarea {
+    width: 100%;
+    padding: 8px 10px;
+    font-size: 14px;
+    border: 1px solid #999;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+  }
+  .field-group input:focus,
+  .field-group select:focus,
+  .field-group textarea:focus {
+    outline: none;
+    border-color: #1971c2;
+    box-shadow: 0 0 0 3px rgba(25,113,194,0.15);
+  }
+  .field-group .hint {
+    font-size: 11px;
+    color: #666;
+    margin-top: 3px;
+  }
+  .checkbox-row, .radio-row {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .checkbox-row input, .radio-row input { width: auto; }
+
+  .btn-primary {
+    background-color: #1971c2;
+    color: white;
+    border: none;
+    border-radius: 4px;
+    padding: 10px 20px;
+    font-size: 14px;
+    cursor: pointer;
+  }
+  .btn-primary:hover { background-color: #145591; }
+
+  /* invalid state styling */
+  .field-group input:invalid:not(:placeholder-shown) {
+    border-color: #e03131;
+  }
+  .error-text {
+    color: #e03131;
+    font-size: 11px;
+    margin-top: 3px;
+    display: none;
+  }
+  .field-group input:invalid:not(:placeholder-shown) ~ .error-text {
+    display: block;
+  }
+
+  fieldset {
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+  legend {
+    font-weight: bold;
+    font-size: 13px;
+    padding: 0 6px;
+  }
+
+  /* ============ Full template styling (login/contact cards) ============ */
+  .form-card {
+    max-width: 380px;
+    background-color: #fafafa;
+    border: 1px solid #e0e0e0;
+    border-radius: 8px;
+    padding: 24px;
+  }
+  .form-card h3 { font-size: 18px; margin-bottom: 4px; }
+  .form-card .subtitle { font-size: 13px; color: #666; margin-bottom: 18px; }
+
+  .code-section { max-width: 900px; margin: 40px auto 0 auto; }
+  .code-box { background-color: lightyellow; border: 1px solid gray; padding: 15px; }
+  .code-box pre { margin: 0; font-family: monospace; white-space: pre; overflow-x: auto; }
+  .copy-btn { background-color: gray; color: white; border: 1px solid black; padding: 6px 12px; margin-bottom: 10px; cursor: pointer; }
+</style>
+</head>
+<body>
+
+<h1>HTML Forms — Full Reference &amp; Design Templates</h1>
+<p class="desc">Every input type shown live, styled, with the exact HTML — plus two full ready-to-use form templates at the end.</p>
+
+<h2>0. Interactive Playground — Live Validation Demo</h2>
+<div style="border:2px solid black; padding:15px; margin-bottom:30px; background-color:#f8f9fa; max-width:420px;">
+  <p class="desc" style="margin-top:0;">Try submitting empty, or type an invalid email — real browser validation kicks in automatically.</p>
+  <form onsubmit="event.preventDefault(); alert('Form is valid! (this is just a demo)');">
+    <div class="field-group">
+      <label for="pg-name">Full Name *</label>
+      <input type="text" id="pg-name" name="name" placeholder="Juan Dela Cruz" required minlength="2">
+      <div class="hint">required, minlength="2"</div>
+    </div>
+    <div class="field-group">
+      <label for="pg-email">Email *</label>
+      <input type="email" id="pg-email" name="email" placeholder="you@email.com" required>
+      <span class="error-text">Please enter a valid email address.</span>
+    </div>
+    <div class="field-group">
+      <label for="pg-age">Age (18-100)</label>
+      <input type="number" id="pg-age" name="age" min="18" max="100" placeholder="25">
+    </div>
+    <button type="submit" class="btn-primary">Submit</button>
+  </form>
+</div>
+
+<h2>1. Text-based inputs</h2>
+<div class="usecase">
+  <b>Where used:</b> Names, emails, passwords, phone numbers, search bars — the most common form fields.<br>
+  <b>When to use:</b> Match the type to the DATA — this isn't just semantic, it changes the mobile keyboard shown (email type shows @ key, tel shows number pad).<br>
+  <b>Why needed:</b> Using type="text" for everything loses built-in validation AND the optimized mobile keyboard — a small change with a big UX payoff.
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">text / email / password / tel / url / search</div>
+    <div class="field-group">
+      <label for="f-text">Text</label>
+      <input type="text" id="f-text" placeholder="Plain text">
+    </div>
+    <div class="field-group">
+      <label for="f-email">Email (shows @ key on mobile)</label>
+      <input type="email" id="f-email" placeholder="you@email.com">
+    </div>
+    <div class="field-group">
+      <label for="f-password">Password (hides characters)</label>
+      <input type="password" id="f-password" placeholder="••••••••">
+    </div>
+    <div class="field-group">
+      <label for="f-tel">Phone (shows number pad on mobile)</label>
+      <input type="tel" id="f-tel" placeholder="0917 123 4567">
+    </div>
+  </div>
+  <div class="code">&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input type="email" id="email" name="email"&gt;
+
+&lt;label for="password"&gt;Password&lt;/label&gt;
+&lt;input type="password" id="password" name="password"&gt;
+
+&lt;label for="phone"&gt;Phone&lt;/label&gt;
+&lt;input type="tel" id="phone" name="phone"&gt;</div>
+</div>
+
+<h2>2. number, date, time, range</h2>
+<div class="usecase">
+  <b>Where used:</b> Quantity selectors, birthdates, appointment booking, price range filters, checkout quantity fields.<br>
+  <b>When to use:</b> Whenever the value is numeric or date/time-based — the browser gives you built-in steppers/pickers for free.<br>
+  <b>Why needed:</b> These types prevent invalid input at the source (can't type letters into a number field) and give native UI controls without any JS.
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">number / date / time / range</div>
+    <div class="field-group">
+      <label for="f-number">Quantity</label>
+      <input type="number" id="f-number" min="1" max="10" value="1">
+    </div>
+    <div class="field-group">
+      <label for="f-date">Delivery Date</label>
+      <input type="date" id="f-date">
+    </div>
+    <div class="field-group">
+      <label for="f-range">Budget: <span id="rangeVal">2500</span></label>
+      <input type="range" id="f-range" min="500" max="10000" value="2500" oninput="document.getElementById('rangeVal').innerText=this.value">
+    </div>
+  </div>
+  <div class="code">&lt;input type="number" min="1" max="10" value="1"&gt;
+
+&lt;input type="date"&gt;
+
+&lt;input type="range" min="500" max="10000" value="2500"&gt;</div>
+</div>
+
+<h2>3. checkbox &amp; radio</h2>
+<div class="usecase">
+  <b>Where used:</b> Checkbox = multiple selections (agree to terms, select multiple sizes). Radio = pick ONE from a group.<br>
+  <b>When to use:</b> checkbox when 0-or-more options can be true at once; radio when exactly one option must be chosen.<br>
+  <b>Why needed:</b> Using the wrong one confuses users — radios in a group where multiple selection makes sense (or vice versa) breaks expected behavior.
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">checkbox (multi-select) vs radio (single-select)</div>
+    <p style="font-size:12px; font-weight:bold; margin-bottom:6px;">Sizes (pick any):</p>
+    <div class="checkbox-row"><input type="checkbox" id="c1"><label for="c1">Small</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="c2"><label for="c2">Medium</label></div>
+    <div class="checkbox-row"><input type="checkbox" id="c3"><label for="c3">Large</label></div>
+
+    <p style="font-size:12px; font-weight:bold; margin:10px 0 6px 0;">Payment (pick one):</p>
+    <div class="radio-row"><input type="radio" name="pay" id="r1"><label for="r1">GCash</label></div>
+    <div class="radio-row"><input type="radio" name="pay" id="r2"><label for="r2">COD</label></div>
+  </div>
+  <div class="code">&lt;input type="checkbox" id="small" name="size"&gt;
+&lt;label for="small"&gt;Small&lt;/label&gt;
+
+&lt;!-- radios need the SAME "name" to be grouped --&gt;
+&lt;input type="radio" name="pay" id="gcash"&gt;
+&lt;label for="gcash"&gt;GCash&lt;/label&gt;
+&lt;input type="radio" name="pay" id="cod"&gt;
+&lt;label for="cod"&gt;COD&lt;/label&gt;</div>
+</div>
+
+<h2>4. select &amp; textarea</h2>
+<div class="usecase">
+  <b>Where used:</b> select = dropdown for many options (country, size); textarea = multi-line text (comments, reviews, address).<br>
+  <b>When to use:</b> select when there's a fixed list of choices and space is limited; textarea when the answer needs more than one line.<br>
+  <b>Why needed:</b> select saves space vs. a long list of radios; textarea (vs single-line input) tells both the browser and the user "longer input expected."
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">select (dropdown) &amp; textarea</div>
+    <div class="field-group">
+      <label for="f-select">Shoe Size</label>
+      <select id="f-select">
+        <option value="">Select size</option>
+        <option>38</option>
+        <option>39</option>
+        <option>40</option>
+      </select>
+    </div>
+    <div class="field-group">
+      <label for="f-textarea">Delivery Notes</label>
+      <textarea id="f-textarea" rows="3" placeholder="Landmark, gate code, etc."></textarea>
+    </div>
+  </div>
+  <div class="code">&lt;label for="size"&gt;Shoe Size&lt;/label&gt;
+&lt;select id="size" name="size"&gt;
+  &lt;option value=""&gt;Select size&lt;/option&gt;
+  &lt;option value="38"&gt;38&lt;/option&gt;
+  &lt;option value="39"&gt;39&lt;/option&gt;
+&lt;/select&gt;
+
+&lt;label for="notes"&gt;Delivery Notes&lt;/label&gt;
+&lt;textarea id="notes" name="notes" rows="3"&gt;&lt;/textarea&gt;</div>
+</div>
+
+<h2>5. fieldset &amp; legend (grouping related fields)</h2>
+<div class="usecase">
+  <b>Where used:</b> Grouping address fields, payment details, or any related set of inputs — especially radio/checkbox groups.<br>
+  <b>When to use:</b> Whenever multiple fields belong to one logical group that benefits from a visible boundary + heading.<br>
+  <b>Why needed:</b> Screen readers announce the legend before each field inside — huge accessibility win for groups like "shipping address" that would otherwise be a confusing wall of inputs.
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">Grouped shipping fields</div>
+    <fieldset>
+      <legend>Shipping Address</legend>
+      <div class="field-group">
+        <label for="f-street">Street</label>
+        <input type="text" id="f-street" placeholder="123 Rizal St.">
+      </div>
+      <div class="field-group">
+        <label for="f-city">City</label>
+        <input type="text" id="f-city" placeholder="Quezon City">
+      </div>
+    </fieldset>
+  </div>
+  <div class="code">&lt;fieldset&gt;
+  &lt;legend&gt;Shipping Address&lt;/legend&gt;
+  &lt;label for="street"&gt;Street&lt;/label&gt;
+  &lt;input type="text" id="street" name="street"&gt;
+  &lt;label for="city"&gt;City&lt;/label&gt;
+  &lt;input type="text" id="city" name="city"&gt;
+&lt;/fieldset&gt;</div>
+</div>
+
+<h2>6. Built-in validation attributes</h2>
+<div class="usecase">
+  <b>Where used:</b> Every form that collects real data — signup forms, checkout forms, contact forms.<br>
+  <b>When to use:</b> Always, as a first line of defense. Server-side validation is still required (never trust the client), but this catches typos instantly, for free.<br>
+  <b>Why needed:</b> Zero JavaScript needed — the browser blocks submission and shows a native error message automatically.
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">required, minlength, pattern — try submitting</div>
+    <form onsubmit="event.preventDefault(); alert('Valid!');">
+      <div class="field-group">
+        <label for="f-username">Username (letters/numbers only, min 4)</label>
+        <input type="text" id="f-username" required minlength="4" pattern="[A-Za-z0-9]+" placeholder="juan123">
+      </div>
+      <button type="submit" class="btn-primary">Check</button>
+    </form>
+  </div>
+  <div class="code">&lt;input
+  type="text"
+  required
+  minlength="4"
+  maxlength="20"
+  pattern="[A-Za-z0-9]+"
+  placeholder="juan123"&gt;
+
+/* required   = can't be empty
+   minlength/maxlength = character count limits
+   pattern    = regex the value must match
+   min/max    = for number/date/range types */</div>
+</div>
+
+<h2>7. Accessible error messages</h2>
+<div class="usecase">
+  <b>Where used:</b> Any form with client-side validation feedback (login errors, signup form issues).<br>
+  <b>When to use:</b> Pair every invalid state with a VISIBLE, programmatically-linked error message — not just a red border (color alone isn't accessible).<br>
+  <b>Why needed:</b> Screen reader users can't see a red border. aria-describedby links the error text to the input so it's announced when the field is focused.
+</div>
+<div class="row">
+  <div class="demo-box">
+    <div class="demo-label">Type an invalid email, then click away</div>
+    <div class="field-group">
+      <label for="f-erremail">Email *</label>
+      <input type="email" id="f-erremail" required placeholder="you@email.com" aria-describedby="erremail-msg">
+      <span class="error-text" id="erremail-msg">Please enter a valid email address.</span>
+    </div>
+  </div>
+  <div class="code">&lt;label for="email"&gt;Email *&lt;/label&gt;
+&lt;input
+  type="email"
+  id="email"
+  required
+  aria-describedby="email-error"&gt;
+&lt;span id="email-error" class="error-text"&gt;
+  Please enter a valid email address.
+&lt;/span&gt;
+
+/* CSS shows .error-text only when :invalid
+   AND the field has been touched */</div>
+</div>
+
+<h2>8. Full Template — Login Form</h2>
+<div class="usecase">
+  <b>Where used:</b> Sign-in pages for any app or e-commerce site.<br>
+  <b>Highlights:</b> Proper labels, required fields, password type, "remember me" checkbox, clear primary action button.
+</div>
+<div class="row">
+  <div class="form-card">
+    <h3>Welcome Back</h3>
+    <p class="subtitle">Log in to your ShoeStore PH account</p>
+    <form onsubmit="event.preventDefault();">
+      <div class="field-group">
+        <label for="login-email">Email</label>
+        <input type="email" id="login-email" name="email" required placeholder="you@email.com">
+      </div>
+      <div class="field-group">
+        <label for="login-password">Password</label>
+        <input type="password" id="login-password" name="password" required minlength="8" placeholder="••••••••">
+        <div class="hint">At least 8 characters</div>
+      </div>
+      <div class="checkbox-row" style="margin-bottom:16px;">
+        <input type="checkbox" id="login-remember">
+        <label for="login-remember">Remember me</label>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;">Log In</button>
+    </form>
+  </div>
+  <div class="code">&lt;form&gt;
+  &lt;label for="email"&gt;Email&lt;/label&gt;
+  &lt;input type="email" id="email" name="email" required&gt;
+
+  &lt;label for="password"&gt;Password&lt;/label&gt;
+  &lt;input type="password" id="password" name="password"
+         required minlength="8"&gt;
+
+  &lt;input type="checkbox" id="remember"&gt;
+  &lt;label for="remember"&gt;Remember me&lt;/label&gt;
+
+  &lt;button type="submit"&gt;Log In&lt;/button&gt;
+&lt;/form&gt;</div>
+</div>
+
+<h2>9. Full Template — Contact / Checkout Form</h2>
+<div class="usecase">
+  <b>Where used:</b> Contact pages, checkout shipping details, support request forms.<br>
+  <b>Highlights:</b> fieldset grouping, mixed input types, textarea for notes, radio group for payment.
+</div>
+<div class="row">
+  <div class="form-card" style="max-width:420px;">
+    <h3>Contact Us</h3>
+    <p class="subtitle">We'll get back to you within 24 hours</p>
+    <form onsubmit="event.preventDefault();">
+      <fieldset>
+        <legend>Your Details</legend>
+        <div class="field-group">
+          <label for="contact-name">Full Name</label>
+          <input type="text" id="contact-name" name="name" required>
+        </div>
+        <div class="field-group">
+          <label for="contact-email">Email</label>
+          <input type="email" id="contact-email" name="email" required>
+        </div>
+        <div class="field-group">
+          <label for="contact-phone">Phone (optional)</label>
+          <input type="tel" id="contact-phone" name="phone">
+        </div>
+      </fieldset>
+
+      <fieldset>
+        <legend>Preferred Contact Method</legend>
+        <div class="radio-row"><input type="radio" name="contact-method" id="cm-email"><label for="cm-email">Email</label></div>
+        <div class="radio-row"><input type="radio" name="contact-method" id="cm-phone"><label for="cm-phone">Phone</label></div>
+      </fieldset>
+
+      <div class="field-group">
+        <label for="contact-message">Message</label>
+        <textarea id="contact-message" name="message" rows="4" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-primary" style="width:100%;">Send Message</button>
+    </form>
+  </div>
+  <div class="code">&lt;form&gt;
+  &lt;fieldset&gt;
+    &lt;legend&gt;Your Details&lt;/legend&gt;
+    &lt;label for="name"&gt;Full Name&lt;/label&gt;
+    &lt;input type="text" id="name" required&gt;
+    &lt;label for="email"&gt;Email&lt;/label&gt;
+    &lt;input type="email" id="email" required&gt;
+  &lt;/fieldset&gt;
+
+  &lt;fieldset&gt;
+    &lt;legend&gt;Preferred Contact Method&lt;/legend&gt;
+    &lt;input type="radio" name="method" id="cm-email"&gt;
+    &lt;label for="cm-email"&gt;Email&lt;/label&gt;
+    &lt;input type="radio" name="method" id="cm-phone"&gt;
+    &lt;label for="cm-phone"&gt;Phone&lt;/label&gt;
+  &lt;/fieldset&gt;
+
+  &lt;label for="message"&gt;Message&lt;/label&gt;
+  &lt;textarea id="message" required&gt;&lt;/textarea&gt;
+
+  &lt;button type="submit"&gt;Send Message&lt;/button&gt;
+&lt;/form&gt;</div>
+</div>
+
+<div class="code-section">
+  <h2 style="background-color: lightyellow; color: black;">All Input Types &amp; Attributes — Copy-Paste Cheat Sheet</h2>
+  <div class="code-box">
+    <button class="copy-btn" onclick="copyCode()">Copy Code</button>
+    <pre id="codeBlock">&lt;!-- ================= INPUT TYPES ================= --&gt;
+&lt;input type="text"&gt;      &lt;!-- plain text --&gt;
+&lt;input type="email"&gt;     &lt;!-- validates email format, @ keyboard on mobile --&gt;
+&lt;input type="password"&gt;  &lt;!-- hides typed characters --&gt;
+&lt;input type="number"&gt;    &lt;!-- numeric only, up/down steppers --&gt;
+&lt;input type="tel"&gt;       &lt;!-- phone, number pad on mobile --&gt;
+&lt;input type="url"&gt;       &lt;!-- validates URL format --&gt;
+&lt;input type="search"&gt;    &lt;!-- adds a clear (x) button --&gt;
+&lt;input type="date"&gt;      &lt;!-- native date picker --&gt;
+&lt;input type="time"&gt;      &lt;!-- native time picker --&gt;
+&lt;input type="range"&gt;     &lt;!-- slider --&gt;
+&lt;input type="color"&gt;     &lt;!-- native color picker --&gt;
+&lt;input type="file"&gt;      &lt;!-- file upload --&gt;
+&lt;input type="checkbox"&gt;  &lt;!-- multi-select --&gt;
+&lt;input type="radio"&gt;     &lt;!-- single-select (needs same "name") --&gt;
+&lt;input type="hidden"&gt;    &lt;!-- not shown, sent with form data --&gt;
+&lt;input type="submit"&gt;    &lt;!-- submits the form --&gt;
+
+&lt;textarea rows="4"&gt;&lt;/textarea&gt;  &lt;!-- multi-line text --&gt;
+
+&lt;select&gt;
+  &lt;option value="a"&gt;Option A&lt;/option&gt;
+&lt;/select&gt;
+
+
+&lt;!-- ================= VALIDATION ATTRIBUTES ================= --&gt;
+required                  &lt;!-- can't be empty --&gt;
+minlength="4" maxlength="20"  &lt;!-- character limits --&gt;
+min="1" max="100"          &lt;!-- for number/range/date --&gt;
+pattern="[A-Za-z0-9]+"     &lt;!-- regex the value must match --&gt;
+placeholder="hint text"    &lt;!-- shown when empty, NOT a label replacement --&gt;
+autocomplete="email"       &lt;!-- helps browser autofill correctly --&gt;
+disabled                   &lt;!-- field can't be interacted with --&gt;
+readonly                   &lt;!-- visible/selectable but not editable --&gt;
+
+
+&lt;!-- ================= ACCESSIBILITY ================= --&gt;
+&lt;label for="email"&gt;Email&lt;/label&gt;
+&lt;input id="email" aria-describedby="email-hint"&gt;
+&lt;span id="email-hint"&gt;We'll never share your email&lt;/span&gt;
+
+&lt;fieldset&gt;
+  &lt;legend&gt;Group Title&lt;/legend&gt;
+  &lt;!-- related inputs here, announced together by screen readers --&gt;
+&lt;/fieldset&gt;
+
+/* NEVER rely on placeholder as the only label —
+   it disappears once the user starts typing */</pre>
+  </div>
+</div>
+
+<script>
+  function copyCode() {
+    const code = document.getElementById('codeBlock').innerText;
+    navigator.clipboard.writeText(code).then(() => {
+      const btn = document.querySelector('.copy-btn');
+      const original = btn.innerText;
+      btn.innerText = 'Copied!';
+      setTimeout(() => { btn.innerText = original; }, 1500);
+    });
+  }
+</script>
+
+</body>
+</html>
